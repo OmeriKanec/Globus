@@ -1,4 +1,12 @@
-package com.minibank;
+package com.minibank.http;
+
+import com.minibank.entity.Account;
+import com.minibank.entity.Client;
+import com.minibank.exception.AccountNotFoundException;
+import com.minibank.exception.ClientNotFoundException;
+import com.minibank.exception.EmailAlreadyExistsException;
+import com.minibank.exception.InsufficientFundsException;
+import com.minibank.service.BankService;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

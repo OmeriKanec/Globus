@@ -1,4 +1,9 @@
-package com.minibank;
+package com.minibank.demo;
+
+import com.minibank.entity.Account;
+import com.minibank.entity.Client;
+import com.minibank.exception.AccountNotFoundException;
+import com.minibank.service.BankService;
 
 import java.util.UUID;
 

@@ -1,4 +1,12 @@
-package com.minibank;
+package com.minibank.service;
+
+import com.minibank.entity.Account;
+import com.minibank.entity.Client;
+import com.minibank.entity.Transaction;
+import com.minibank.exception.AccountNotFoundException;
+import com.minibank.exception.ClientNotFoundException;
+import com.minibank.exception.EmailAlreadyExistsException;
+import com.minibank.exception.InsufficientFundsException;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -189,8 +197,6 @@ public class BankService implements AutoCloseable {
     }
 
     private boolean emailExists(String email) {
-        // После ошибки INSERT проверяем email через новый EntityManager:
-        // предыдущая транзакция уже откатилась, а её контекст закрыт.
         try (EntityManager entityManager = factory.createEntityManager()) {
             return !entityManager.createQuery(
                     "select c.id from Client c where c.email = :email",

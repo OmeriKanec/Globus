@@ -1,5 +1,9 @@
 package com.minibank;
 
+import com.minibank.entity.Account;
+import com.minibank.entity.Client;
+import com.minibank.service.BankService;
+
 import java.math.BigDecimal;
 import java.util.UUID;
 
