@@ -1,6 +1,6 @@
 package com.minibank.exception;
 
-import com.minibank.entity.Client;
+
 
 public class EmailAlreadyExistsException extends IllegalStateException {
 

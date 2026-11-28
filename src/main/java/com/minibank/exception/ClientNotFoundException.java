@@ -1,6 +1,5 @@
 package com.minibank.exception;
 
-import com.minibank.entity.Client;
 
 public class ClientNotFoundException extends IllegalArgumentException {
 

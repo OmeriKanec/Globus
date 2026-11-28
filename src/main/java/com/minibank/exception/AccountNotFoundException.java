@@ -1,6 +1,6 @@
 package com.minibank.exception;
 
-import com.minibank.entity.Account;
+
 
 public class AccountNotFoundException extends IllegalArgumentException {
 
