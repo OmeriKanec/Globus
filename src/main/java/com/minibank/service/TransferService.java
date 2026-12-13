@@ -1,5 +1,8 @@
 package com.minibank.service;
 
+import com.minibank.config.MinibankProperties;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -8,10 +11,14 @@ import java.math.BigDecimal;
 @Service
 public class TransferService {
 
-    private final AccountService accountService;
+    private static final Logger log = LoggerFactory.getLogger(TransferService.class);
 
-    public TransferService(AccountService accountService) {
+    private final AccountService accountService;
+    private final MinibankProperties minibankProperties;
+
+    public TransferService(AccountService accountService, MinibankProperties minibankProperties) {
         this.accountService = accountService;
+        this.minibankProperties = minibankProperties;
     }
 
     @Transactional
@@ -21,5 +28,10 @@ public class TransferService {
         }
         accountService.debitForTransfer(fromAccountId, amount);
         accountService.creditForTransfer(toAccountId, amount);
+
+        if (amount.compareTo(minibankProperties.largeTransferThreshold()) >= 0) {
+            log.info("Крупный перевод: со счёта {} на счёт {}, сумма {}, порог {}",
+                    fromAccountId, toAccountId, amount, minibankProperties.largeTransferThreshold());
+        }
     }
 }

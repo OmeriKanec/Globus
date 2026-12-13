@@ -19,8 +19,9 @@
     <properties>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <liquibase.url>jdbc:postgresql://localhost:5432/minibank</liquibase.url>
-        <liquibase.username>postgres</liquibase.username>
+        <liquibase.url>${env.DB_URL}</liquibase.url>
+        <liquibase.username>${env.DB_USERNAME}</liquibase.username>
+        <liquibase.password>${env.DB_PASSWORD}</liquibase.password>
     </properties>
 
     <dependencies>
@@ -57,6 +58,7 @@
                     <changeLogFile>src/main/resources/db/changelog/changelog.xml</changeLogFile>
                     <url>${liquibase.url}</url>
                     <username>${liquibase.username}</username>
+                    <password>${liquibase.password}</password>
                 </configuration>
 
                 <dependencies>
