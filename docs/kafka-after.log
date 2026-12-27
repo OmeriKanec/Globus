@@ -1,0 +1,14 @@
+ INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Starting KafkaDemo using Java 23.0.2 with PID 15268 (D:\Coding\Java\Globus\Module4-5-6-7-8-9.MiniBank-main\target\classes started by OmeriKanec in D:\Coding\Java\Globus\Module4-5-6-7-8-9.MiniBank-main)
+ 2026-12-27T18:35:03.814+03:00  INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : No active profile set, falling back to 1 default profile: "default"
+ 2026-12-27T18:35:04.132+03:00  INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Started KafkaDemo in 0.54 seconds (process running for 0.746)
+ 2026-12-27T18:35:04.135+03:00  INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Отправляем одно событие дважды, eventId=e0f3787d-0495-4fd1-b9f6-8e8414903227
+ 2026-12-27T18:35:04.269+03:00  INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Отправлено в transaction-events offset=26 key=48bc0112-8bac-4ea7-b6ee-5fd7449def2a value=broken-json
+ 2026-12-27T18:35:04.271+03:00  INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Отправлено в transaction-events offset=27 key=83410cd1-77f0-4da4-a797-33eafb80dfdc value={"eventId":"83410cd1-77f0-4da4-a797-33eafb80dfdc","fromAccountId":1,"toAccountId":2,"amount":25.00}
+ 2026-12-27T18:35:07.295+03:00  INFO 15268 --- [minibank] [  notifications] c.minibank.kafka.NotificationConsumer    : Уведомление отправлено, eventId=e0f3787d-0495-4fd1-b9f6-8e8414903227
+ 2026-12-27T18:35:07.301+03:00  INFO 15268 --- [minibank] [  notifications] c.minibank.kafka.NotificationConsumer    : Дубликат пропущен, eventId=e0f3787d-0495-4fd1-b9f6-8e8414903227
+ 2026-12-27T18:35:07.303+03:00  WARN 15268 --- [minibank] [  notifications] c.minibank.kafka.NotificationConsumer    : Некорректное сообщение, partition=0, offset=26: Unrecognized token 'broken': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]
+ 2026-12-27T18:35:07.307+03:00  INFO 15268 --- [minibank] [  notifications] c.minibank.kafka.NotificationConsumer    : Сообщение отправлено в transaction-events-dlq offset=2 key=48bc0112-8bac-4ea7-b6ee-5fd7449def2a
+ 2026-12-27T18:35:07.307+03:00  INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Прочитано из transaction-events-dlq offset=2 key=48bc0112-8bac-4ea7-b6ee-5fd7449def2a value=broken-json
+ 2026-12-27T18:35:07.308+03:00  INFO 15268 --- [minibank] [  notifications] c.minibank.kafka.NotificationConsumer    : Уведомление отправлено, eventId=83410cd1-77f0-4da4-a797-33eafb80dfdc
+ 2026-12-27T18:35:07.816+03:00  INFO 15268 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : После битого сообщения обработано событие с offset=27
