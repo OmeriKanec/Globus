@@ -13,4 +13,6 @@ spring:
         format_sql: false
 
 minibank:
+  kafka:
+    enabled: false
   large-transfer-threshold: 1000.00

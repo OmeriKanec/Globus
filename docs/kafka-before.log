@@ -1,0 +1,12 @@
+2026-12-27T18:14:20.184+03:00  INFO 4036 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Отправляем одно событие дважды, eventId=8acf0d03-a0a1-4269-910d-55cc49e12da0
+2026-12-27T18:14:20.186+03:00  INFO 4036 --- [minibank] [           main] com.minibank.demo.KafkaDemo              : Отправлено в transaction-events offset=-1 key=3a9387b8-8632-4541-97ff-e5dadbefb44b value=broken-json
+2026-12-27T18:14:22.821+03:00  INFO 4036 --- [minibank] [  notifications] c.minibank.kafka.NotificationConsumer    : Уведомление отправлено, eventId=8acf0d03-a0a1-4269-910d-55cc49e12da0
+2026-12-27T18:14:22.831+03:00  INFO 4036 --- [minibank] [  notifications] c.minibank.kafka.NotificationConsumer    : Уведомление отправлено, eventId=8acf0d03-a0a1-4269-910d-55cc49e12da0
+
+Exception in thread "notifications" java.lang.IllegalStateException: com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'broken': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]
+
+ at com.minibank.kafka.NotificationConsumer.consume(NotificationConsumer.java:51)
+ at java.base/java.lang.Thread.run(Thread.java:1575)
+Caused by: com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'broken': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]

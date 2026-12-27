@@ -19,6 +19,7 @@ import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.math.BigDecimal;
 
@@ -35,6 +36,9 @@ class TransferServiceTest {
     @Mock
     private AccountService accountService;
 
+    @Mock
+    private ApplicationEventPublisher events;
+
     private TransferService transferService;
     private Logger logger;
     private Level previousLevel;
@@ -43,7 +47,7 @@ class TransferServiceTest {
     @BeforeEach
     void setUp() {
         transferService = new TransferService(accountService,
-                new MinibankProperties(new BigDecimal("1000.00")));
+                new MinibankProperties(new BigDecimal("1000.00")), events);
         logger = (Logger) LoggerFactory.getLogger(TransferService.class);
         previousLevel = logger.getLevel();
         logger.setLevel(Level.INFO);

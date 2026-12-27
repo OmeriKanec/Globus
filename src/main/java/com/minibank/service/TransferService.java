@@ -1,12 +1,15 @@
 package com.minibank.service;
 
 import com.minibank.config.MinibankProperties;
+import com.minibank.kafka.TransactionEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Service
 public class TransferService {
@@ -15,10 +18,13 @@ public class TransferService {
 
     private final AccountService accountService;
     private final MinibankProperties minibankProperties;
+    private final ApplicationEventPublisher events;
 
-    public TransferService(AccountService accountService, MinibankProperties minibankProperties) {
+    public TransferService(AccountService accountService, MinibankProperties minibankProperties,
+                           ApplicationEventPublisher events) {
         this.accountService = accountService;
         this.minibankProperties = minibankProperties;
+        this.events = events;
     }
 
     @Transactional
@@ -33,5 +39,6 @@ public class TransferService {
             log.info("Крупный перевод: со счёта {} на счёт {}, сумма {}, порог {}",
                     fromAccountId, toAccountId, amount, minibankProperties.largeTransferThreshold());
         }
+        events.publishEvent(new TransactionEvent(UUID.randomUUID(), fromAccountId, toAccountId, amount));
     }
 }

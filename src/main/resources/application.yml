@@ -27,4 +27,7 @@ server:
       force: true
 
 minibank:
+  kafka:
+    bootstrap-servers: "${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+    group-id: "${KAFKA_GROUP_ID:minibank-notifications}"
   large-transfer-threshold: "${LARGE_TRANSFER_THRESHOLD:100000.00}"
